@@ -21,7 +21,7 @@
 
 ## 项目速览
 
-Magic Tools 的 Chrome 扩展（Manifest V3）版：React 18 + antd + Vite，170+ 个纯前端小工具，
+Magic Tools 的 Chrome 扩展（Manifest V3）版：React 18 + antd + Vite，190+ 个纯前端小工具，
 `src/lib/bridge.ts` 是唯一运行环境适配层（替代上游 Tauri 版）。
 
 ```bash

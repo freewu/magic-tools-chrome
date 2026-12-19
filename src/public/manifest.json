@@ -3,7 +3,7 @@
   "name": "Magic Tools - 开发者工具箱",
   "short_name": "Magic Tools",
   "version": "2.25.0",
-  "description": "170+ 开发者小工具: 编解码 / 加解密 / 格式化 / 图片处理 / 生成器 / 网络查询 / 小游戏。点击工具栏图标即可打开完整工具箱。",
+  "description": "190+ 开发者小工具: 编解码 / 加解密 / 格式化 / 图片处理 / 生成器 / 网络工具 / 小游戏。点击工具栏图标即可打开完整工具箱。",
   "minimum_chrome_version": "105",
   "icons": {
     "16": "icons/icon16.png",
