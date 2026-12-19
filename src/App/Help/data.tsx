@@ -94,6 +94,27 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-19 V2.26.0 Release", "2026-12-19 V2.26.0 Release", "2026-12-19 V2.26.0 Release"),
+    items: trio(
+      [
+        "新增分类: 「网络工具」, 首批 30 个子网 / 掩码 / VLSM / VLAN / ACL / 路由汇总 / IPv6 / DHCP / IPAM 计算工具 (工具总数 159 → 193)",
+        "新增应用: BDP 计算、NVR 存储计算、RAID 容量计算 (站长工具); 罗马数字互转 (转换)",
+        "体验改进: 应用中心分类展示开关改为记录「隐藏」的分类, 升级后新增的「网络工具」分类默认展示, 无需重新勾选; 设置中心新增「网络工具」分区",
+      ],
+      [
+        "新增分類: 「網路工具」, 首批 30 個子網路 / 遮罩 / VLSM / VLAN / ACL / 路由彙總 / IPv6 / DHCP / IPAM 計算工具 (工具總數 159 → 193)",
+        "新增應用: BDP 計算、NVR 儲存計算、RAID 容量計算 (站長工具); 羅馬數字互轉 (轉換)",
+        "體驗改進: 應用中心分類顯示開關改為記錄「隱藏」的分類, 升級後新增的「網路工具」分類預設顯示, 無需重新勾選; 設定中心新增「網路工具」分區",
+      ],
+      [
+        "New category: Network Tools, with 30 subnet / mask / VLSM / VLAN / ACL / route summarisation / IPv6 / DHCP / IPAM calculators (tools 159 → 193)",
+        "New apps: BDP calculator, NVR storage calculator and RAID capacity calculator (Webmaster Tools); Roman numeral converter (Convert)",
+        "Improvements: the category filter in App Center now stores the hidden categories, so categories added by a later version (Network Tools) show up by default without re-ticking anything; Settings gained a Network Tools section",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-10-27 V2.25.0 Release", "2026-10-27 V2.25.0 Release", "2026-10-27 V2.25.0 Release"),
     items: trio(
       [
