@@ -6,7 +6,8 @@
 
 **开发任务完成后不要停在「代码改好了」，必须提交并推送到远程：**
 
-1. 自检：`npm run typecheck`；改动涉及业务逻辑 / 工具页面时再跑 `npm test`。
+1. 自检：`just check`（= typecheck + build）；改动涉及业务逻辑 / 工具页面时再跑 `just test`
+   （或 `just test-app <Tool>` 只跑相关工具的测试）。
 2. 审阅改动：`git status` + `git diff`，确认没有混入无关文件、调试代码、临时脚本（`.tmp-*`）。
 3. 提交：按 Conventional Commits 写信息，`feat:` / `fix:` / `refactor:` / `docs:` / `ci:` / `chore:`。
    多个不相关的改动拆成多个 commit，不要一锅炖。
@@ -25,11 +26,15 @@ Magic Tools 的 Chrome 扩展（Manifest V3）版：React 18 + antd + Vite，190
 `src/lib/bridge.ts` 是唯一运行环境适配层（替代上游 Tauri 版）。
 
 ```bash
-npm run dev         # Vite 开发服务器 http://localhost:1212（无 chrome.* API）
-npm run build       # 产物 dist/，即可加载的扩展目录
-npm run package     # build + 打 zip 到 release/
-npm run typecheck   # tsc --noEmit
-npm test            # jest（387 个测试文件，耗时较长）
+just --list         # 查看全部配方（npm 命令在 package.json 里同样可用）
+just dev            # Vite 开发服务器 http://localhost:1212（无 chrome.* API）
+just build          # 产物 dist/，即可加载的扩展目录
+just package        # build + 打 zip 到 release/
+just check          # 类型检查 + 构建（提交前自检）
+just test           # jest（387 个测试文件，耗时较长）
+just test-app Base64  # 只跑某个工具的测试
+just clean          # 清理 dist/ release/ 缓存
+just commit "feat: ..."  # add -A + commit + push
 ```
 
 ## 关键约定
@@ -39,7 +44,7 @@ npm test            # jest（387 个测试文件，耗时较长）
   开发服务器用同一批内存数据。**不要把生成好的图标文件提交回仓库**，换图标只替换 `assets/logo.png`。
 - **版本号三处一致**：`package.json`、`src/public/manifest.json`、发布 tag。
   `scripts/package.mjs` 会校验，不一致直接失败，避免「zip 名字和实际安装版本不符」。
-- **发版流程**：改上面两处版本号 → 提交 → `git tag vX.Y.Z && git push origin main vX.Y.Z`。
+- **发版流程**：改上面两处版本号 → 提交 → `just tag X.Y.Z`（会校验版本号一致并推送 main + tag）。
   `.github/workflows/release.yml` 会构建、校验 zip、生成 sha256 并创建 GitHub Release。
 - **MV3 CSP**：扩展页面 `script-src 'self'`，不允许内联脚本 / `unsafe-eval`（`wasm-unsafe-eval` 可用）。
   第三方库依赖内联脚本或 `blob:` worker 时，在 `vite.config.mts` 里构建期处理（参考 Vditor 图标表注入）。

@@ -21,9 +21,13 @@
 ## 构建与安装
 
 ```bash
-npm install
-npm run build          # 产物在 dist/
+just install           # 安装依赖 (等价 npm ci)
+just build             # 产物在 dist/
 ```
+
+仓库用 [just](https://github.com/casey/just) 管理常用命令：`just --list` 可看全部配方
+（`just dev` / `just check` / `just test` / `just test-app <Tool>` / `just package` / `just clean` /
+`just tag <version>`）；`package.json` 里的 npm 脚本同样可用。
 
 安装（未打包的本地扩展）：
 
@@ -44,7 +48,7 @@ npm run build          # 产物在 dist/
 打包成商店可分发的 zip：
 
 ```bash
-npm run package        # 生成 release/magic-tools-chrome-v<version>.zip
+just package           # 生成 release/magic-tools-chrome-v<version>.zip
 ```
 
 ## 发布（GitHub Actions）
@@ -55,10 +59,8 @@ npm run package        # 生成 release/magic-tools-chrome-v<version>.zip
 # 1) 先把版本号改成一致的两处: package.json + src/public/manifest.json
 # 2) 提交后打 tag 推送，剩下的交给 Actions
 npm version patch --no-git-tag-version   # 仅示例: 改 package.json 版本
-# 手动把 src/public/manifest.json 的 "version" 改成同一个值，提交
-git commit -am "chore: release v2.26.0"
-git tag v2.26.0
-git push origin main v2.26.0
+# 手动把 src/public/manifest.json 的 "version" 改成同一个值
+just tag 2.26.0        # 校验版本号一致 -> 提交 -> 打 tag -> 推送 main 与 tag
 ```
 
 流水线做的事：`npm ci` → `npm run typecheck` → `npm run package`（内含 `vite build`）→
@@ -74,7 +76,7 @@ git push origin main v2.26.0
 开发调试（普通 Vite 开发服务器，页面功能与扩展内一致，只是没有 `chrome.*` API）：
 
 ```bash
-npm run dev            # http://localhost:1212
+just dev               # http://localhost:1212
 ```
 
 ## 目录结构
@@ -95,6 +97,7 @@ assets/                品牌图 / 头像 / 语言旗标等静态资源（被 sr
   logo.png             唯一品牌图: 构建期由它派生扩展图标与页面 logo
 scripts/icon.mjs       零依赖 PNG 工具: 由 logo.png 缩放生成 16/32/48/128 图标
 scripts/package.mjs    零依赖 zip 打包脚本
+justfile               开发 / 构建 / 测试 / 发版命令 (just)
 vite.config.mts        root=src, publicDir=src/public, target=chrome105
 .github/workflows/    release.yml: 推 tag 自动构建 + 打包 + 发 Release
 ```
