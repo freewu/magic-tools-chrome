@@ -85,8 +85,9 @@ commit msg:
     git push origin HEAD
 
 # 发版: 校验版本号三处一致 (参数 / package.json / manifest.json), 提交改动并打 tag 推送
-# 推送 tag 会触发 .github/workflows/release.yml 自动构建并创建 GitHub Release
-# 用法: 先改好 package.json 与 src/public/manifest.json 的版本号, 再 `just tag 2.27.0`
+# 推送 tag 会触发 .github/workflows/release.yml 自动构建并创建 GitHub Release,
+# Release 正文取自 update.md 顶部本次版本节 (标题 `# Magic Tools Chrome 扩展版 vX.Y.Z`)
+# 用法: 先写好 update.md 并改好 package.json 与 src/public/manifest.json 的版本号, 再 `just tag 2.27.0`
 tag v:
     @node -e "const fs=require('node:fs');const want=process.argv[1].replace(/^v/,'');const pkg=require('./package.json').version;const man=JSON.parse(fs.readFileSync('src/public/manifest.json','utf8')).version;if(want!==pkg||want!==man){console.error('版本号不一致: tag='+want+' package.json='+pkg+' manifest.json='+man);process.exit(1)}" {{v}}
     git add -A

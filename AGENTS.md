@@ -44,8 +44,15 @@ just commit "feat: ..."  # add -A + commit + push
   开发服务器用同一批内存数据。**不要把生成好的图标文件提交回仓库**，换图标只替换 `assets/logo.png`。
 - **版本号三处一致**：`package.json`、`src/public/manifest.json`、发布 tag。
   `scripts/package.mjs` 会校验，不一致直接失败，避免「zip 名字和实际安装版本不符」。
-- **发版流程**：改上面两处版本号 → 提交 → `just tag X.Y.Z`（会校验版本号一致并推送 main + tag）。
-  `.github/workflows/release.yml` 会构建、校验 zip、生成 sha256 并创建 GitHub Release。
+- **收到「修改版本号」指令即发版**（必须走完整流程，不能只改版本号）：
+  1. 汇总本次版本开发内容（自上个 tag 以来的新增 / 优化 / 修复，分点写清），
+     写入 `update.md` 顶部的版本节，标题格式 `# Magic Tools Chrome 扩展版 vX.Y.Z`；
+     该节会被 Release 工作流原样提取为 GitHub Release 正文，只写本次版本内容，不要带历史版本。
+  2. 把 `package.json`、`package-lock.json`、`src/public/manifest.json` 的版本号改成同一个 `X.Y.Z`。
+  3. `just tag X.Y.Z`（校验版本号一致 → 提交 → 打 tag → 推送 main 与 tag），
+     由 `.github/workflows/release.yml` 自动构建、校验 zip、生成 sha256 并创建 GitHub Release；
+     确认 Actions 已被触发（`gh run list` / `gh run watch`），失败要把原始报错贴出来。
+- **日常提交不要动版本号**：版本号只在收到发版指令时统一修改。
 - **MV3 CSP**：扩展页面 `script-src 'self'`，不允许内联脚本 / `unsafe-eval`（`wasm-unsafe-eval` 可用）。
   第三方库依赖内联脚本或 `blob:` worker 时，在 `vite.config.mts` 里构建期处理（参考 Vditor 图标表注入）。
 - **新增工具**：`src/App/<Tool>/`（`index.tsx` + `define.tsx` + `lib.ts` + `lang.ts`），

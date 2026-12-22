@@ -102,6 +102,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # 发布说明: 取 update.md 顶部第一个版本节 (从文件头到第二个 "# Magic Tools Chrome 扩展版 v" 标题之前),
+      # 不要把历史版本内容带进本次 Release 说明
+      - name: 从 update.md 提取本次版本说明
+        run: |
+          set -euo pipefail
+          if [ -f update.md ]; then
+            awk 'BEGIN { n = 0 } /^# Magic Tools Chrome 扩展版 v/ { n++; if (n > 1) exit } { print }' update.md > release-notes.md
+          else
+            : > release-notes.md
+          fi
+          echo "==== release-notes.md (前 8 行) ===="
+          head -8 release-notes.md
+
       - name: 创建 GitHub Release
         if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
         env:
@@ -114,6 +127,12 @@ jobs:
             "release/magic-tools-chrome-v${VERSION}.zip"
             "release/magic-tools-chrome-v${VERSION}.zip.sha256"
           )
+          # 发布说明优先用 update.md 汇总的本次版本内容, 缺失时才回退到自动生成
+          if [ -s release-notes.md ]; then
+            NOTES=(--notes-file release-notes.md)
+          else
+            NOTES=(--generate-notes)
+          fi
           # tag 触发时 tag 已存在, 用 --verify-tag 防止打错位置;
           # 手动触发时由命令按当前分支创建 tag。
           if gh release view "$TAG" > /dev/null 2>&1; then
@@ -127,7 +146,7 @@ jobs:
             fi
             gh release create "$TAG" \
               --title "Magic Tools Chrome 扩展 v${VERSION}" \
-              --generate-notes \
+              "${NOTES[@]}" \
               "${TARGET[@]}" \
               "${FILES[@]}"
           fi
