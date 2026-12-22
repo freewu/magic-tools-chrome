@@ -7,7 +7,7 @@
 
 ## 功能
 
-190+ 个纯前端小工具，全部在本地运行、不联网也能用：
+205 个纯前端小工具，全部在本地运行、不联网也能用：
 
 - 编解码 / 加解密：Base64、URL、Hex、JWT、AES、RSA、SM2 / SM3 / SM4 / SM9、Hash、bcrypt…
 - 格式化 / 转换：JSON、YAML、XML、SQL、Markdown、时间戳、Cron、JSONL…
@@ -60,12 +60,13 @@ just package           # 生成 release/magic-tools-chrome-v<version>.zip
 # 2) 提交后打 tag 推送，剩下的交给 Actions
 npm version patch --no-git-tag-version   # 仅示例: 改 package.json 版本
 # 手动把 src/public/manifest.json 的 "version" 改成同一个值
-just tag 2.26.0        # 校验版本号一致 -> 提交 -> 打 tag -> 推送 main 与 tag
+just tag 2.30.1        # 校验版本号一致 -> 提交 -> 打 tag -> 推送 main 与 tag
 ```
 
 流水线做的事：`npm ci` → `npm run typecheck` → `npm run package`（内含 `vite build`）→
 校验 zip 根目录有 `manifest.json` 与 `icons/*.png` 并做 CRC 校验 → 生成 `.sha256` →
-上传 artifact → 用 `gh release create --generate-notes` 建 Release，附 `zip` 和 `zip.sha256`。
+上传 artifact → 从 `update.md` 顶部节提取本次版本说明作为 Release 正文（文件为空则回退
+`--generate-notes`）建 Release，附 `zip` 和 `zip.sha256`。
 
 版本号三处（tag / `package.json` / `src/public/manifest.json`）必须一致，
 否则 `scripts/package.mjs` 会直接报错退出（避免出现 zip 名字与实际安装版本对不上）。
@@ -78,6 +79,22 @@ just tag 2.26.0        # 校验版本号一致 -> 提交 -> 打 tag -> 推送 ma
 ```bash
 just dev               # http://localhost:1212
 ```
+
+## 官网（docs/）
+
+`docs/` 下是纯静态的扩展官网（无构建步骤、无第三方依赖，可直接部署到 GitHub Pages）：
+
+- 深色 / 浅色主题，默认跟随系统，可手动切换（记忆在 `localStorage`）
+- 首页截图轮播（8 张真实界面截图，自动播放、左右按钮、指示点、键盘方向键与触摸滑动）
+- 简体中文 / 繁體中文 / English / 日本語 / Español 五种语言（按浏览器语言自动选择）
+- 功能特性、12 大分类统计、源码构建安装步骤与复制命令
+
+```bash
+just docs              # 本地预览 http://localhost:8080（等价 node scripts/serve-docs.mjs）
+```
+
+部署：仓库 Settings → Pages → Build and deployment 选择 *Deploy from a branch*，分支 `main`、目录 `/docs`。
+截图位于 `docs/screenshots/`，更新界面后可重新截取替换。
 
 ## 目录结构
 
@@ -97,7 +114,10 @@ assets/                品牌图 / 头像 / 语言旗标等静态资源（被 sr
   logo.png             唯一品牌图: 构建期由它派生扩展图标与页面 logo
 scripts/icon.mjs       零依赖 PNG 工具: 由 logo.png 缩放生成 16/32/48/128 图标
 scripts/package.mjs    零依赖 zip 打包脚本
-justfile               开发 / 构建 / 测试 / 发版命令 (just)
+scripts/serve-docs.mjs 零依赖静态服务器: 本地预览 docs/ 官网
+docs/                  扩展官网（静态 HTML/CSS/JS, 深浅主题 + 五语言 + 截图轮播）
+update.md             各版本更新说明（Release 正文取自顶部本次版本节）
+justfile               开发 / 构建 / 测试 / 发版 / 预览官网命令 (just)
 vite.config.mts        root=src, publicDir=src/public, target=chrome105
 .github/workflows/    release.yml: 推 tag 自动构建 + 打包 + 发 Release
 ```

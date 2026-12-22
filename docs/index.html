@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic Tools — Chrome 扩展版开发者工具箱</title>
+  <meta name="description" content="Magic Tools Chrome 扩展：205 个纯前端小工具，本地运行、离线可用。">
+  <meta name="theme-color" content="#1677ff">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="image" href="screenshots/appstore.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // 在首屏渲染前确定主题, 避免深浅色闪烁
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('mt-docs-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Magic Tools">
+        <img src="assets/logo.png" width="36" height="36" alt="">
+        <span class="brand-name">Magic Tools</span>
+      </a>
+
+      <nav class="site-nav" data-i18n-aria="nav.main" aria-label="主导航">
+        <a href="#features" data-i18n="nav.features">功能特性</a>
+        <a href="#shots" data-i18n="nav.shots">应用截图</a>
+        <a href="#categories" data-i18n="nav.cats">工具分类</a>
+        <a href="#install" data-i18n="nav.install">安装</a>
+        <a class="nav-github" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span data-i18n="nav.source">GitHub</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="lang-picker">
+          <span class="sr-only" data-i18n="nav.lang">切换语言</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+          <select id="langSelect" aria-label="Language">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="nav.theme" aria-label="切换深浅主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="badge" data-i18n="hero.badge">Chrome 扩展 · Manifest V3 · 开源免费</span>
+        <img class="hero-logo" src="assets/logo.png" width="88" height="88" alt="Magic Tools">
+        <h1>Magic Tools</h1>
+        <p class="hero-tagline" data-i18n="hero.tagline">开发者工具箱，装进浏览器</p>
+        <p class="hero-desc" data-i18n="hero.desc">205 个纯前端小工具，全部在本地运行，不联网也能用。点击工具栏图标即可打开完整工具箱。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#install">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="hero.cta.install">安装扩展</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span data-i18n="hero.cta.source">查看源码</span>
+          </a>
+        </div>
+        <dl class="hero-stats">
+          <div class="stat">
+            <dt data-i18n="hero.stat.tools">205</dt>
+            <dd data-i18n="hero.stat.toolsLabel">个工具</dd>
+          </div>
+          <div class="stat">
+            <dt data-i18n="hero.stat.cats">12</dt>
+            <dd data-i18n="hero.stat.catsLabel">大分类</dd>
+          </div>
+          <div class="stat">
+            <dt data-i18n="hero.stat.langs">3</dt>
+            <dd data-i18n="hero.stat.langsLabel">种界面语言</dd>
+          </div>
+          <div class="stat">
+            <dt data-i18n="hero.stat.local">100%</dt>
+            <dd data-i18n="hero.stat.localLabel">本地运行</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 应用截图轮播 -->
+    <section class="section" id="shots">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="shots.title">应用截图</h2>
+          <p data-i18n="shots.subtitle">真实界面截图，深浅主题与多语言界面在扩展内同样可用。</p>
+        </div>
+
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Magic Tools screenshots" tabindex="0">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/appstore.png" width="2560" height="1600" alt="Magic Tools 应用中心界面" data-i18n-alt="shot1.alt" loading="eager">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">01</span>
+                  <div>
+                    <h3 data-i18n="shot1.title">应用中心</h3>
+                    <p data-i18n="shot1.desc">12 大分类、205 个工具按类别排列，支持搜索、收藏与 NEW 徽标。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/json.png" width="2560" height="1600" alt="JSON 格式化工具界面" data-i18n-alt="shot2.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">02</span>
+                  <div>
+                    <h3 data-i18n="shot2.title">JSON 格式化</h3>
+                    <p data-i18n="shot2.desc">格式化、压缩、校验与转义，大文本也能流畅处理。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/regex.png" width="2560" height="1600" alt="正则表达式测试工具界面" data-i18n-alt="shot3.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">03</span>
+                  <div>
+                    <h3 data-i18n="shot3.title">正则测试</h3>
+                    <p data-i18n="shot3.desc">实时高亮匹配结果，支持逐行测试与常用正则规则。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/base64.png" width="2560" height="1600" alt="Base64 编解码工具界面" data-i18n-alt="shot4.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">04</span>
+                  <div>
+                    <h3 data-i18n="shot4.title">Base64 编解码</h3>
+                    <p data-i18n="shot4.desc">文本编码解码，附带编码原理说明。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/subnet.png" width="2560" height="1600" alt="IP 子网计算器工具界面" data-i18n-alt="shot5.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">05</span>
+                  <div>
+                    <h3 data-i18n="shot5.title">IP 子网计算器</h3>
+                    <p data-i18n="shot5.desc">输入 IP 与掩码即得网络地址、广播地址与可用主机范围。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/sysctl.png" width="2560" height="1600" alt="Sysctl 参数生成工具界面" data-i18n-alt="shot6.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">06</span>
+                  <div>
+                    <h3 data-i18n="shot6.title">Sysctl 参数生成</h3>
+                    <p data-i18n="shot6.desc">按场景预设挑选内核参数，实时预览 sysctl.d 配置。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/color.png" width="2560" height="1600" alt="配色与颜色转换工具界面" data-i18n-alt="shot7.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">07</span>
+                  <div>
+                    <h3 data-i18n="shot7.title">配色与颜色转换</h3>
+                    <p data-i18n="shot7.desc">HEX / RGB / HSL / CMYK 互转，内置中国传统色与日式配色。</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure class="slide">
+                <div class="slide-frame">
+                  <img src="screenshots/qrcode.png" width="2560" height="1600" alt="二维码生成工具界面" data-i18n-alt="shot8.alt" loading="lazy">
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-index">08</span>
+                  <div>
+                    <h3 data-i18n="shot8.title">二维码生成</h3>
+                    <p data-i18n="shot8.desc">自定义容错等级、颜色与尺寸，支持批量生成与保存。</p>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-btn prev" id="carouselPrev" data-i18n-aria="shots.prev" aria-label="上一张">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="carousel-btn next" id="carouselNext" data-i18n-aria="shots.next" aria-label="下一张">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Screenshots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="features.title">为什么选择 Magic Tools</h2>
+          <p data-i18n="features.subtitle">一个扩展，覆盖日常开发与运维的绝大多数小工具需求。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="feat1.title">本地运行，数据不出浏览器</h3>
+            <p data-i18n="feat1.desc">所有计算在浏览器内完成，不上传任何内容；除你主动发起的查询类工具外不产生网络请求。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+            </div>
+            <h3 data-i18n="feat2.title">205 个工具，12 大分类</h3>
+            <p data-i18n="feat2.desc">编解码、加解密、格式化、图片、生成器、网络工具、运维工具、站长工具……</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/><path d="M4 8l-2 3M20 8l2 3"/></svg>
+            </div>
+            <h3 data-i18n="feat3.title">离线可用</h3>
+            <p data-i18n="feat3.desc">扩展安装后无需联网，Markdown 编辑器、图标等资源全部随包携带。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            </div>
+            <h3 data-i18n="feat4.title">三语界面</h3>
+            <p data-i18n="feat4.desc">简体中文、繁體中文、English，随浏览器语言自动切换，也可手动选择。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+            </div>
+            <h3 data-i18n="feat5.title">深色 / 浅色主题</h3>
+            <p data-i18n="feat5.desc">跟随系统或手动切换，长时间使用更护眼。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 8h7M8 12h7"/></svg>
+            </div>
+            <h3 data-i18n="feat6.title">多标签与收藏</h3>
+            <p data-i18n="feat6.desc">工具以标签页打开，切换不丢数据；常用工具可收藏，一键直达。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工具分类 -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="cats.title">12 大分类，205 个工具</h2>
+          <p data-i18n="cats.subtitle">从编码转换到服务器运维，总有一个用得上。</p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #1677ff">
+            <span class="cat-name" data-i18n="cat.convert">类型转换</span>
+            <span class="cat-count"><b>21</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #13c2c2">
+            <span class="cat-name" data-i18n="cat.codec">编解码</span>
+            <span class="cat-count"><b>13</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #722ed1">
+            <span class="cat-name" data-i18n="cat.crypto">加解密</span>
+            <span class="cat-count"><b>23</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #fa8c16">
+            <span class="cat-name" data-i18n="cat.value-calc">值计算</span>
+            <span class="cat-count"><b>15</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #52c41a">
+            <span class="cat-name" data-i18n="cat.formatter">格式化</span>
+            <span class="cat-count"><b>12</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #eb2f96">
+            <span class="cat-name" data-i18n="cat.image">图片</span>
+            <span class="cat-count"><b>19</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #2f54eb">
+            <span class="cat-name" data-i18n="cat.generator">生成器</span>
+            <span class="cat-count"><b>14</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #f5222d">
+            <span class="cat-name" data-i18n="cat.game">游戏</span>
+            <span class="cat-count"><b>9</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #08979c">
+            <span class="cat-name" data-i18n="cat.network">网络工具</span>
+            <span class="cat-count"><b>30</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #d4380d">
+            <span class="cat-name" data-i18n="cat.ops">运维工具</span>
+            <span class="cat-count"><b>20</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #389e0d">
+            <span class="cat-name" data-i18n="cat.webmaster">站长工具</span>
+            <span class="cat-count"><b>11</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+          <a class="cat-card" href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener" style="--cat: #8c8c8c">
+            <span class="cat-name" data-i18n="cat.misc">其它</span>
+            <span class="cat-count"><b>18</b> <span data-i18n="cats.unit">个工具</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 安装 -->
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="install.title">安装到 Chrome</h2>
+          <p data-i18n="install.subtitle">尚未上架应用商店，按下面步骤从源码构建并加载（约 1 分钟）。</p>
+        </div>
+
+        <div class="install-layout">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <h3 data-i18n="step1.title">获取代码</h3>
+                <p data-i18n="step1.desc">克隆仓库并进入目录。</p>
+                <div class="code-block">
+                  <pre><code id="cmd-clone">git clone https://github.com/freewu/magic-tools-chrome.git
+cd magic-tools-chrome</code></pre>
+                  <button type="button" class="copy-btn" data-copy="cmd-clone" data-i18n="copy">复制</button>
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <h3 data-i18n="step2.title">安装依赖并构建</h3>
+                <p data-i18n="step2.desc">需要 Node.js 18+，构建产物在 dist/ 目录。</p>
+                <div class="code-block">
+                  <pre><code id="cmd-build">just install && just build</code></pre>
+                  <button type="button" class="copy-btn" data-copy="cmd-build" data-i18n="copy">复制</button>
+                </div>
+                <div class="code-block code-block-alt">
+                  <pre><code id="cmd-build-npm">npm ci && npm run build</code></pre>
+                  <button type="button" class="copy-btn" data-copy="cmd-build-npm" data-i18n="copy">复制</button>
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <h3 data-i18n="step3.title">打开扩展管理页</h3>
+                <p data-i18n="step3.desc">在地址栏输入 chrome://extensions/，打开右上角「开发者模式」。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">4</span>
+              <div class="step-body">
+                <h3 data-i18n="step4.title">加载已解压的扩展</h3>
+                <p data-i18n="step4.desc">点击「加载已解压的扩展程序」，选择项目里的 dist/ 目录。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">5</span>
+              <div class="step-body">
+                <h3 data-i18n="step5.title">开始使用</h3>
+                <p data-i18n="step5.desc">点击工具栏的 Magic Tools 图标打开工具箱；也可以固定图标方便下次打开。</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="install-aside">
+            <img src="assets/logo.png" width="64" height="64" alt="" loading="lazy">
+            <h3>Magic Tools</h3>
+            <p class="aside-version">Chrome Extension · Manifest V3</p>
+            <p class="aside-note" data-i18n="install.note">需要分发给他人？运行 just package 可生成 release/magic-tools-chrome-v&lt;version&gt;.zip。</p>
+            <a class="btn btn-primary btn-block" href="https://github.com/freewu/magic-tools-chrome/releases" target="_blank" rel="noopener">
+              <span data-i18n="nav.source">GitHub</span> Releases
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" width="28" height="28" alt="">
+        <span>Magic Tools</span>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Whois / MTR 查询依赖原生网络能力，Chrome 扩展中不提供。</p>
+      <div class="footer-links">
+        <span data-i18n="footer.license">基于 MIT 协议开源</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/freewu/magic-tools-chrome" target="_blank" rel="noopener">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/freewu/magic-tools" target="_blank" rel="noopener" data-i18n="footer.upstream">上游桌面版</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

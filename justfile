@@ -11,6 +11,7 @@
 #   just dev          -> 开发服务器 http://localhost:1212 (无 chrome.* API)
 #   just build        -> 构建扩展产物到 dist/
 #   just package      -> 构建并打成 zip 到 release/
+#   just docs         -> 本地预览 docs/ 官网 http://localhost:8080
 #   just check        -> 类型检查 + 构建 (提交前自检)
 #   just test         -> 全量测试 (耗时较长)
 #   just test-app X   -> 只跑某个 / 某些工具的测试, 如 `just test-app Base64`
@@ -57,6 +58,10 @@ package:
 # 本地预览构建产物 (http://localhost:4173)
 preview:
     {{npm}} run preview
+
+# 本地预览 docs/ 官网 (http://localhost:8080, 零依赖静态服务器)
+docs port="8080":
+    node scripts/serve-docs.mjs {{port}}
 
 # TypeScript 类型检查
 typecheck:
