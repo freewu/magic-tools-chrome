@@ -209,6 +209,11 @@ import SshdGen from './SshdGen/lang';
 import QuotaPlanner from './QuotaPlanner/lang';
 import LsblkParser from './LsblkParser/lang';
 import DmesgFilter from './DmesgFilter/lang';
+import BitrateCalc from './BitrateCalc/lang';
+import MediaInfo from './MediaInfo/lang';
+import SubtitleShift from './SubtitleShift/lang';
+import LlmVram from './LlmVram/lang';
+import DofCalc from './DofCalc/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -420,4 +425,9 @@ export const langPacks = {
   QuotaPlanner,
   LsblkParser,
   DmesgFilter,
+  BitrateCalc,
+  MediaInfo,
+  SubtitleShift,
+  LlmVram,
+  DofCalc,
 };

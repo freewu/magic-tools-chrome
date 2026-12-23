@@ -209,6 +209,11 @@ const list = [
   'QuotaPlanner',
   'LsblkParser',
   'DmesgFilter',
+  'BitrateCalc',
+  'MediaInfo',
+  'SubtitleShift',
+  'LlmVram',
+  'DofCalc',
 ];
 
 import { defineLoader } from './app-modules';
