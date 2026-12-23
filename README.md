@@ -3,11 +3,11 @@
 [Magic Tools](https://github.com/freewu/magic-tools) 开发者工具箱的 Chrome 扩展（Manifest V3）版本。
 点击浏览器工具栏上的扩展图标即可打开完整工具箱；已有标签页时直接聚焦，不会重复开一堆页面。
 
-上游版本：**v2.30.0**（Tauri 桌面版 + Web 版，同一套 React 代码）。
+上游版本：**v2.31.0**（Tauri 桌面版 + Web 版，同一套 React 代码）。
 
 ## 功能
 
-205 个纯前端小工具，全部在本地运行、不联网也能用：
+214 个纯前端小工具，全部在本地运行、不联网也能用：
 
 - 编解码 / 加解密：Base64、URL、Hex、JWT、AES、RSA、SM2 / SM3 / SM4 / SM9、Hash、bcrypt…
 - 格式化 / 转换：JSON、YAML、XML、SQL、Markdown、时间戳、Cron、JSONL…
@@ -16,6 +16,7 @@
 - 网络查询：DNS(DoH)、IP 归属、网站 TDK 检测、Sitemap 检测…（MTR / Whois 需要原生网络能力，扩展版不提供）
 - 网络工具：子网 / 掩码 / VLSM 计算、VLAN / ACL / 路由汇总、IPv6、DHCP / IPAM…
 - 运维工具：SSH 密钥、sshd / nginx / Sysctl / Systemd / Fstab 配置生成、Umask / LVM / 配额 / 磁盘水位计算、lsblk 与 dmesg 解析…
+- 其它（实用小工具）：码率体积计算、媒体轨道信息、字幕时间轴偏移、大模型显存、景深计算器…
 - 娱乐：NES / GameBoy / Sega 模拟器、扫雷、白板、番茄时钟、屏幕录制…
 
 ## 构建与安装
