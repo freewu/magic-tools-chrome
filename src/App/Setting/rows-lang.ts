@@ -719,6 +719,14 @@ const ROWS: Record<string, Row> = {
   // ---- 数独 (Sudoku) ----
   '数独': ['數獨', 'Sudoku'],
   '默认棋盘规格': ['預設棋盤規格', 'Default board size'],
+  '简单': ['簡單', 'Easy'],
+  '中等': ['中等', 'Medium'],
+  '困难': ['困難', 'Hard'],
+  '专家': ['專家', 'Expert'],
+  '打开「数独」时使用的难度, 页面里随时可切换': [
+    '開啟「數獨」時使用的難度, 頁面裡隨時可切換',
+    'Difficulty used when opening Sudoku; switch it anytime in the game',
+  ],
   '打开「数独」时使用的棋盘规格, 默认 ${d}': [
     '開啟「數獨」時使用的棋盤規格, 預設 ${d}',
     'Board size used when opening Sudoku (default ${d})',

@@ -1,6 +1,6 @@
 {
   "name": "magic-tools-chrome",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "description": "Magic Tools — developer toolbox as a Chrome extension (Manifest V3)",
   "keywords": [
     "chrome-extension",
