@@ -716,6 +716,23 @@ const ROWS: Record<string, Row> = {
     '開啟後右鍵在 旗 / 問號 / 空 之間循環, 關閉後只在 旗 / 空 之間切換',
     'When on, right click cycles flag / question / blank; when off it toggles flag / blank',
   ],
+  // ---- 数独 (Sudoku) ----
+  '数独': ['數獨', 'Sudoku'],
+  '默认棋盘规格': ['預設棋盤規格', 'Default board size'],
+  '打开「数独」时使用的棋盘规格, 默认 ${d}': [
+    '開啟「數獨」時使用的棋盤規格, 預設 ${d}',
+    'Board size used when opening Sudoku (default ${d})',
+  ],
+  '高亮相同数字': ['高亮相同數字', 'Highlight same digit'],
+  '高亮关联格': ['高亮關聯格', 'Highlight peers'],
+  '选中格子后, 棋盘上相同数字的格子一起高亮': [
+    '選中格子後, 棋盤上相同數字的格子一起高亮',
+    'Highlight every cell holding the same digit as the selected cell',
+  ],
+  '选中格子后, 高亮同行 / 同列 / 同宫的关联格': [
+    '選中格子後, 高亮同行 / 同列 / 同宮的關聯格',
+    'Highlight the row, column and box peers of the selected cell',
+  ],
   // ---- 空档接龙 (FreeCell) ----
   '空档接龙': ['新接龍', 'FreeCell'],
   '自动收牌 (安全牌)': ['自動收牌 (安全牌)', 'Auto collect (safe cards)'],

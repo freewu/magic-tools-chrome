@@ -214,6 +214,9 @@ import MediaInfo from './MediaInfo/lang';
 import SubtitleShift from './SubtitleShift/lang';
 import LlmVram from './LlmVram/lang';
 import DofCalc from './DofCalc/lang';
+import Sudoku from './Sudoku/lang';
+import CertificateGenerator from './CertificateGenerator/lang';
+import SchulteGrid from './SchulteGrid/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -430,4 +433,7 @@ export const langPacks = {
   SubtitleShift,
   LlmVram,
   DofCalc,
+  Sudoku,
+  CertificateGenerator,
+  SchulteGrid,
 };

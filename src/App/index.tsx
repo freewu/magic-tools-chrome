@@ -214,6 +214,9 @@ const list = [
   'SubtitleShift',
   'LlmVram',
   'DofCalc',
+  'Sudoku',
+  'CertificateGenerator',
+  'SchulteGrid',
 ];
 
 import { defineLoader } from './app-modules';
