@@ -1,3 +1,23 @@
+# Magic Tools Chrome 扩展版 v2.33.0
+
+## 更新内容
+
+### ✨ 新增
+
+- 新增 **7 个「运维工具」应用**（工具总数 217 → 224，运维工具 20 → 27），全部纯前端本地计算、不联网：
+  - **备份窗口与 RPO/RTO 计算**（BackupWindowCalc）：按数据量、压缩比、去重率、备份频率、全量周期与带宽估算全量 / 增量 / 差异备份耗时、还原链、实际 RPO / RTO、备份窗口占用与保留容量，附 3-2-1 检查清单与最小带宽建议
+  - **磁盘 IOPS 性能估算**（DiskIopsCalc）：HDD / SAS / SATA SSD / NVMe 基线，RAID0·1·5·6·10·50·60 的读写并行度与写惩罚，随机 IOPS、顺序带宽、混合读写与重建时间
+  - **fail2ban 配置生成**（Fail2banGenerator）：sshd / Nginx 等 Jail 预设，bantime / findtime / maxretry、封禁动作与 ignoreip 白名单，生成 `jail.local` 与验证 / 部署 / 解封命令，附风险检查
+  - **防火墙规则生成**（FirewallGenerator）：按默认策略、SSH 限速与放行规则生成 iptables 或 nftables 脚本，支持端口 / 端口段 / 来源 / 协议、ICMP 与丢弃日志，附风险检查与持久化命令
+  - **K8s 节点与 Pod 资源规划**（K8sResourceCalc）：按节点规格、系统预留、DaemonSet、Pod requests / limits 与副本数估算单节点可调度 Pod 数、最小与推荐节点数、资源利用率与瓶颈，附风险建议与 Deployment YAML
+  - **日志容量与保留估算**（LogCapacityCalc）：按单机日日志量、节点数、压缩、副本、开销、分片与保留期估算集群容量与节点数，生成 Elasticsearch ILM / logrotate / Loki 配置与风险检查
+  - **sudoers 配置生成**（SudoersGenerator）：按用户 / 组、主机、Runas 与命令白名单（或 ALL）生成 `/etc/sudoers.d` 片段，支持 NOPASSWD / NOEXEC / SETENV / LOG_INPUT 选项，附风险检查与 `visudo -c` 校验 / 部署命令
+
+### 🛠 体验优化
+
+- 7 个新应用在应用中心显示 **NEW** 徽标；上个版本新增的数独 / 奖状生成器 / 舒尔特方格撤下 NEW 徽标
+- README 与官网页的工具总数同步为 **224**，「运维工具」分类数量同步为 **27** 并补充新工具简介
+
 # Magic Tools Chrome 扩展版 v2.32.0
 
 ## 更新内容
