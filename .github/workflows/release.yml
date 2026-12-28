@@ -37,15 +37,16 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        # v5+ 起 action 运行时为 Node.js 24 (v4 为 Node.js 20, 已被 GitHub 强制升级并告警)
+        uses: actions/checkout@v7
         with:
           # Release 的自动变更日志要用到历史 tag
           fetch-depth: 0
 
       - name: 准备 Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
 
       - name: 解析版本号
@@ -93,7 +94,8 @@ jobs:
           cat ./*.sha256
 
       - name: 上传产物 (artifact)
-        uses: actions/upload-artifact@v4
+        # v6+ 起 action 运行时为 Node.js 24 (v5 仍为 Node.js 20)
+        uses: actions/upload-artifact@v7
         with:
           name: magic-tools-chrome-v${{ steps.version.outputs.value }}
           path: |
