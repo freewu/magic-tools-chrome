@@ -217,6 +217,13 @@ import DofCalc from './DofCalc/lang';
 import Sudoku from './Sudoku/lang';
 import CertificateGenerator from './CertificateGenerator/lang';
 import SchulteGrid from './SchulteGrid/lang';
+import BackupWindowCalc from './BackupWindowCalc/lang';
+import DiskIopsCalc from './DiskIopsCalc/lang';
+import Fail2banGenerator from './Fail2banGenerator/lang';
+import FirewallGenerator from './FirewallGenerator/lang';
+import K8sResourceCalc from './K8sResourceCalc/lang';
+import LogCapacityCalc from './LogCapacityCalc/lang';
+import SudoersGenerator from './SudoersGenerator/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -436,4 +443,11 @@ export const langPacks = {
   Sudoku,
   CertificateGenerator,
   SchulteGrid,
+  BackupWindowCalc,
+  DiskIopsCalc,
+  Fail2banGenerator,
+  FirewallGenerator,
+  K8sResourceCalc,
+  LogCapacityCalc,
+  SudoersGenerator,
 };

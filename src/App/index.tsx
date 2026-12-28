@@ -217,6 +217,13 @@ const list = [
   'Sudoku',
   'CertificateGenerator',
   'SchulteGrid',
+  'BackupWindowCalc',
+  'DiskIopsCalc',
+  'Fail2banGenerator',
+  'FirewallGenerator',
+  'K8sResourceCalc',
+  'LogCapacityCalc',
+  'SudoersGenerator',
 ];
 
 import { defineLoader } from './app-modules';
