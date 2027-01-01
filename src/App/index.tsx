@@ -224,6 +224,16 @@ const list = [
   'K8sResourceCalc',
   'LogCapacityCalc',
   'SudoersGenerator',
+  'SsNetstatParser',
+  'BondBridgeVlanGenerator',
+  'NetplanStaticIpGenerator',
+  'PrometheusStorageCalc',
+  'AuditdRulesGenerator',
+  'DockerDaemonJsonGenerator',
+  'SwapUlimitPlanner',
+  'ServerConcurrencyCalc',
+  'PortPlanningGenerator',
+  'TlsSecurityConfigGenerator',
 ];
 
 import { defineLoader } from './app-modules';
